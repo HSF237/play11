@@ -21,7 +21,7 @@ const IMAGE_URL_OVERRIDES = {
 
 function normalizeProduct(product) {
   const mapUrl = (url) =>
-    typeof url === "string" && IMAGE_URL_OVERRIDES[url]
+    typeof url === "string" && Object.hasOwn(IMAGE_URL_OVERRIDES, url)
       ? IMAGE_URL_OVERRIDES[url]
       : url;
   const rawImages = Array.isArray(product.images)
